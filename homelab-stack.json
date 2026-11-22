@@ -2,6 +2,10 @@
   "version": 9,
   "name": "samba",
   "nixpkgs": "nixos-unstable",
+  "icon": "samba-server",
+  "services": [
+    { "unit": "samba-smbd.service", "icon": "samba-server" }
+  ],
   "added_folders": {
     "under": "/shares",
     "label": "Shares",
