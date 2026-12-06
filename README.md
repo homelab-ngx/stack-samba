@@ -22,7 +22,7 @@ you give it. Clients log in as one user, `smb`, with the password you set.
 From a shell, step 3 is
 `homelab stacks folder add samba /var/mnt/pool/photos photos --read-write`.
 
-The stack needs a homelab-ngx release that reads manifest version 9.
+The stack needs a homelab-ngx release that reads manifest version 12.
 
 ## Files and owners
 
@@ -38,8 +38,9 @@ Samba works as root inside the stack to do this. A client logged in as
 ## Limits
 
 - One user. Every client uses the same password.
-- Clients connect by address. The host does not announce the shares, so
-  they do not appear on their own in Finder's or Windows' network list.
+- The stack answers WS-Discovery (wsdd) through the host's discovery
+  relay, for Windows' Network list. mDNS is not relayed, so Finder does
+  not list it; a Mac connects by address.
 - SMB2 or later. SMB1 clients cannot connect.
 - No Time Machine target.
 - The LAN can always connect. Tick VPN or Tailnet in `SMB_CLIENTS`, or

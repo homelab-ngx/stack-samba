@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 12,
   "name": "samba",
   "nixpkgs": "nixos-unstable",
   "icon": "samba-server",
@@ -27,8 +27,10 @@
     }
   ],
   "ports": [
-    { "port": 445, "from": ["lan", "$SMB_CLIENTS"] }
+    { "port": 445, "from": ["lan", "$SMB_CLIENTS"] },
+    { "port": 5357, "from": ["lan"] }
   ],
+  "discovery": [{ "protocol": "wsd" }],
   "health": {
     "units": ["samba-smbd.service"]
   }

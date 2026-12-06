@@ -81,6 +81,14 @@ in
     };
   };
 
+  # Windows lists the stack under Network by WS-Discovery: the host relays
+  # the LAN's probes here and wsdd's answers out (the discovery grant), and
+  # Windows reads the details from wsdd on port 5357 (a port grant).
+  services.samba-wsdd = {
+    enable = true;
+    discovery = false;
+  };
+
   systemd.services.samba-shares = {
     description = "List the folders under /shares as Samba shares";
     wantedBy = [ "samba-smbd.service" ];
