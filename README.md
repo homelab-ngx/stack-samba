@@ -54,6 +54,8 @@ Samba works as root inside the stack to do this. A client logged in as
 You approve each of these before the stack starts.
 
 - Port: 445/tcp on the host to port 445 in the stack, from the LAN of the host, the addresses you give in `SMB_CLIENTS`.
+- Port: 5357/tcp on the host to port 5357 in the stack, from the LAN of the host.
+- Discovery: WS-Discovery searches and announcements, for the Windows network, between the LAN of the host and the stack.
 
 ## Variables
 
@@ -74,7 +76,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 
 - `samba-smbd.service` is active.
 
-Manifest version 9, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 12, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
