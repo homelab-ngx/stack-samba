@@ -1,5 +1,5 @@
 {
-  "version": 14,
+  "version": 15,
   "name": "samba",
   "nixpkgs": "nixos-unstable",
   "icon": "samba-server",
@@ -20,6 +20,12 @@
       "required": true
     },
     {
+      "name": "SMB_NAME",
+      "kind": "env",
+      "description": "The name Finder and other clients show for the server. Empty: the host's name.",
+      "required": false
+    },
+    {
       "name": "SMB_CLIENTS",
       "kind": "address",
       "description": "Who else may connect on port 445, besides the LAN: the VPN, the tailnet or other addresses.",
@@ -32,8 +38,8 @@
   ],
   "discovery": [{ "protocol": "wsd" }],
   "announce": [
-    { "type": "_smb._tcp", "port": 445 },
-    { "type": "_device-info._tcp", "txt": ["model=MacSamba"] }
+    { "name": "$SMB_NAME", "type": "_smb._tcp", "port": 445 },
+    { "name": "$SMB_NAME", "type": "_device-info._tcp", "txt": ["model=MacSamba"] }
   ],
   "health": {
     "units": ["samba-smbd.service"]
