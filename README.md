@@ -22,7 +22,7 @@ you give it. Clients log in as one user, `smb`, with the password you set.
 From a shell, step 3 is
 `homelab stacks folder add samba /var/mnt/pool/photos photos --read-write`.
 
-The stack needs a homelab-ngx release that reads manifest version 12.
+The stack needs a homelab-ngx release that reads manifest version 13.
 
 ## Files and owners
 
