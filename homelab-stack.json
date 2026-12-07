@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "name": "samba",
   "nixpkgs": "nixos-unstable",
   "icon": "samba-server",
@@ -31,6 +31,10 @@
     { "port": 5357, "from": ["lan"] }
   ],
   "discovery": [{ "protocol": "wsd" }],
+  "announce": [
+    { "type": "_smb._tcp", "port": 445 },
+    { "type": "_device-info._tcp", "txt": ["model=MacSamba"] }
+  ],
   "health": {
     "units": ["samba-smbd.service"]
   }

@@ -22,7 +22,7 @@ you give it. Clients log in as one user, `smb`, with the password you set.
 From a shell, step 3 is
 `homelab stacks folder add samba /var/mnt/pool/photos photos --read-write`.
 
-The stack needs a homelab-ngx release that reads manifest version 13.
+The stack needs a homelab-ngx release that reads manifest version 14.
 
 ## Files and owners
 
@@ -38,9 +38,9 @@ Samba works as root inside the stack to do this. A client logged in as
 ## Limits
 
 - One user. Every client uses the same password.
-- The stack answers WS-Discovery (wsdd) through the host's discovery
-  relay, for Windows' Network list. mDNS is not relayed, so Finder does
-  not list it; a Mac connects by address.
+- Windows lists the stack under Network by WS-Discovery (wsdd), through
+  the host's discovery relay. Finder and Linux file managers list it by
+  mDNS, which the host announces for it under the stack's name.
 - SMB2 or later. SMB1 clients cannot connect.
 - No Time Machine target.
 - The LAN can always connect. Tick VPN or Tailnet in `SMB_CLIENTS`, or
@@ -56,6 +56,8 @@ You approve each of these before the stack starts.
 - Port: 445/tcp on the host to port 445 in the stack, from the LAN of the host, the addresses you give in `SMB_CLIENTS`.
 - Port: 5357/tcp on the host to port 5357 in the stack, from the LAN of the host.
 - Discovery: WS-Discovery searches and announcements, for the Windows network, between the LAN of the host and the stack.
+- Announce: the stack's name as `_smb._tcp` by mDNS on the LAN of the host, on port 445.
+- Announce: the stack's name as `_device-info._tcp` by mDNS on the LAN of the host, with `model=MacSamba`.
 
 ## Variables
 
@@ -76,7 +78,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 
 - `samba-smbd.service` is active.
 
-Manifest version 13, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 14, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
