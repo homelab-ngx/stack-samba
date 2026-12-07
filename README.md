@@ -56,8 +56,6 @@ You approve each of these before the stack starts.
 - Port: 445/tcp on the host to port 445 in the stack, from the LAN of the host, the addresses you give in `SMB_CLIENTS`.
 - Port: 5357/tcp on the host to port 5357 in the stack, from the LAN of the host.
 - Discovery: WS-Discovery searches and announcements, for the Windows network, between the LAN of the host and the stack.
-- Announce: the stack's name as `_smb._tcp` by mDNS on the LAN of the host, on port 445.
-- Announce: the stack's name as `_device-info._tcp` by mDNS on the LAN of the host, with `model=MacSamba`.
 
 ## Variables
 
