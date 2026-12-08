@@ -50,6 +50,12 @@ Samba works as root inside the stack to do this. A client logged in as
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Samba SMB file server with LAN discovery for Windows and macOS.
+
+## Services
+
+- [Samba](https://www.samba.org) (`samba-smbd.service`): SMB file server for sharing directories across Windows, macOS and Linux.
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -80,7 +86,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 
 - `samba-smbd.service` is active.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
