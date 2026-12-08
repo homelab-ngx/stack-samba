@@ -1,10 +1,20 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "samba",
+  "description": "Samba SMB file server with LAN discovery for Windows and macOS.",
   "nixpkgs": "nixos-unstable",
   "icon": "samba-server",
-  "services": [{ "unit": "samba-smbd.service", "icon": "samba-server", "package": "config.services.samba.package" }],
+  "services": [
+    {
+      "unit": "samba-smbd.service",
+      "label": "Samba",
+      "description": "SMB file server for sharing directories across Windows, macOS and Linux.",
+      "upstream": "https://www.samba.org",
+      "icon": "samba-server",
+      "package": "config.services.samba.package"
+    }
+  ],
   "grants": {
     "ports": [
       { "port": 445, "from": ["lan", "$SMB_CLIENTS"] },
